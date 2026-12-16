@@ -106,7 +106,7 @@
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
 .proj { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform 0.25s, box-shadow 0.25s; }
 .proj:hover { transform: translate(-4px, -4px); box-shadow: 7px 7px 0 var(--pink), 12px 12px 0 var(--green); }
-.shot { display: block; aspect-ratio: 16 / 10; max-width: 100%; background: var(--bg3); overflow: hidden; }
+.shot { display: block; aspect-ratio: 12 / 5; max-width: 100%; background: var(--bg3); overflow: hidden; }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .proj:hover .shot img { transform: scale(1.03); }
 .shot.logo { display: grid; place-items: center; }
@@ -120,8 +120,8 @@
 .proj:hover .go { background: var(--green); border-color: var(--green); color: var(--ink); }
 
 .proj-wide { grid-column: 1 / -1; }
-.proj-wide .shot { aspect-ratio: 21 / 9; }
-@media (max-width: 640px) { .proj-wide .shot { aspect-ratio: 16 / 10; } }
+.proj-wide .shot { aspect-ratio: 12 / 5; }
+
 
 /* Lista y pasos, lado a lado */
 .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; }
@@ -294,19 +294,19 @@
           <span class="shot"><img src="img/titi-cover.jpg" alt="Tienda online de Tití Studio" style="object-position:30% 50%"></span>
           <span class="cap"><span><strong>Tití Studio</strong><small>Ecommerce · Diseño y front-end</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
-        <a href="https://casamarisa-new.vercel.app/" target="_blank" rel="noopener" class="win proj">
+        <a href="casamarisa.html" class="win proj">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">casamarisa-new.vercel.app</span></div>
-          <span class="shot"><img src="img/casamarisa-hero.jpg" alt="Home rediseñada del Hotel Casa Marisa"></span>
+          <span class="shot"><img src="img/cover-casamarisa.webp" alt="Home rediseñada del Hotel Casa Marisa"></span>
           <span class="cap"><span><strong>Hotel Casa Marisa</strong><small>Rediseño de la home · Concepto</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
         <a href="autonorm.html" class="win proj">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">autonorm · prototipo</span></div>
-          <span class="shot logo"><img src="img/autonorm-logo.png" alt="Logotipo de AutoNorm"></span>
+          <span class="shot"><img src="img/cover-autonorm.webp" alt="AutoNorm, prototipo web"></span>
           <span class="cap"><span><strong>AutoNorm</strong><small>Proyecto propio · En desarrollo</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
         <a href="logos.html" class="win proj">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">escuela-deportiva-logo.png</span></div>
-          <span class="shot paper"><img src="img/Captura de pantalla 2026-06-10 154436.png" alt="Logotipo de la escuela deportiva"></span>
+          <span class="shot"><img src="img/cover-logos.webp" alt="Logotipo de la escuela deportiva"></span>
           <span class="cap"><span><strong>Escuela deportiva</strong><small>Rebranding</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
       </div>
