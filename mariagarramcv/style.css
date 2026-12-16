@@ -816,3 +816,8 @@ footer {
   .cookie-body p { font-size: 0.85rem; }
   .cookie-title { font-size: 1rem; }
 }
+
+/* ── Títulos con la tipografía de la marca (Bagel Fat One) ── */
+h1, h2, .page-title, .next-project-name { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+.hero .hello { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
+.legal-body h2, .cookie-title { font-family: var(--sans); font-weight: 800; }
