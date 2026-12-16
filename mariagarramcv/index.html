@@ -119,6 +119,10 @@
 .cap .go { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--faint); display: grid; place-items: center; color: var(--white); transition: background 0.2s, border-color 0.2s, color 0.2s; }
 .proj:hover .go { background: var(--green); border-color: var(--green); color: var(--ink); }
 
+.proj-wide { grid-column: 1 / -1; }
+.proj-wide .shot { aspect-ratio: 21 / 9; }
+@media (max-width: 640px) { .proj-wide .shot { aspect-ratio: 16 / 10; } }
+
 /* Lista y pasos, lado a lado */
 .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; }
 .win-body { padding: 1.5rem 1.6rem 1.6rem; }
@@ -280,6 +284,11 @@
         <a href="proyectos.html" class="key"><kbd>↗</kbd>Ver todos</a>
       </div>
       <div class="grid">
+        <a href="intranets.html" class="win proj proj-wide">
+          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · despacho de abogados</span></div>
+          <span class="shot"><img src="img/intranet-hoy.webp" alt="Pantalla de inicio de la intranet de un despacho de abogados" style="object-position:50% 0"></span>
+          <span class="cap"><span><strong>Intranet para un despacho</strong><small>Intranet a medida · Diseño y desarrollo</small></span><span class="go" aria-hidden="true">↗</span></span>
+        </a>
         <a href="titi.html" class="win proj">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">titi-web.vercel.app</span></div>
           <span class="shot"><img src="img/titi-cover.jpg" alt="Tienda online de Tití Studio" style="object-position:30% 50%"></span>

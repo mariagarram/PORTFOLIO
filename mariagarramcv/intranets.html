@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intranets a medida para despachos y empresas / garram.studio</title>
+<meta name="description" content="Diseño y programo intranets a medida: tareas, expedientes, agenda, chat y documentos en un solo sitio, con la imagen de tu empresa. Pide presupuesto.">
+<link rel="canonical" href="https://mariagarram.es/intranets">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intranets a medida / garram.studio">
+<meta property="og:description" content="Tareas, expedientes, agenda, chat y documentos en un solo sitio, con la imagen de tu empresa.">
+<meta property="og:url" content="https://mariagarram.es/intranets">
+<meta property="og:image" content="https://mariagarram.es/img/intranet-hoy.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" type="image/svg+xml" href="img/garram-simbolo.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Página de servicio: intranets. Mismo lenguaje que la portada (ventanas, teclas, etiquetas en mono). */
+.i-hero { padding-top: calc(60px + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(3rem, 6vw, 5rem); border-bottom: 0.5px solid var(--border); }
+.i-hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; max-width: 14ch; }
+.i-hero h1 em { font-style: normal; color: var(--pink); }
+.i-hero .lead { margin-top: 1.5rem; max-width: 58ch; color: var(--off); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.6; }
+.i-hero .lead strong { color: var(--white); font-weight: 600; }
+.i-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+.i-shot { margin-top: clamp(2.5rem, 5vw, 4rem); box-shadow: 10px 10px 0 var(--pink), 18px 18px 0 var(--green); }
+.i-shot img, .f-row .win img, .gal img { display: block; width: 100%; height: auto; }
+
+.sec { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.sec + .sec { border-top: 0.5px solid var(--border); }
+.sec h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; max-width: 20ch; }
+.sec .intro { color: var(--muted); max-width: 58ch; margin-top: 1rem; line-height: 1.65; }
+
+/* Problemas */
+.prob { list-style: none; margin-top: clamp(2rem, 4vw, 3rem); border-top: 0.5px solid var(--faint); }
+.prob li { display: grid; grid-template-columns: 4.5ch minmax(0, 1fr); gap: 1rem; padding: 1.4rem 0; border-bottom: 0.5px solid var(--faint); }
+.prob li::before { content: "//"; font-family: var(--mono); color: var(--pink); font-size: 1rem; padding-top: 0.2rem; }
+.prob li:nth-child(even)::before { color: var(--green); }
+.prob strong { display: block; font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+.prob span { display: block; color: var(--muted); margin-top: 0.3rem; }
+
+/* Funciones */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; list-style: none; }
+.tags li { font-family: var(--mono); font-size: 0.8rem; color: var(--off); padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--bg3); border: 0.5px solid var(--faint); }
+.tags li:nth-child(odd) { border-color: rgba(255,62,165,0.45); }
+.tags li:nth-child(even) { border-color: rgba(61,255,143,0.45); }
+.f-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 3.75rem); border-top: 0.5px solid var(--border); }
+.f-row:first-of-type { margin-top: clamp(2rem, 4vw, 3rem); }
+.f-row:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.f-row:nth-of-type(even) .f-text { order: 2; }
+.f-text h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.f-text p { color: var(--muted); margin-top: 0.8rem; line-height: 1.65; }
+.f-text ul { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.f-text li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); color: var(--off); line-height: 1.5; }
+.f-text li::before { content: "+"; font-family: var(--mono); color: var(--green); }
+.f-row:nth-of-type(odd) .win { box-shadow: 8px 8px 0 var(--pink); }
+.f-row:nth-of-type(even) .win { box-shadow: 8px 8px 0 var(--green); }
+
+/* Caso real */
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.case p { color: var(--off); line-height: 1.7; margin-top: 1rem; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 2rem; }
+.fact { border: 0.5px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; background: var(--bg2); }
+.fact b { display: block; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; color: var(--green); margin-bottom: 0.4rem; }
+.fact span { color: var(--off); font-size: 0.92rem; line-height: 1.5; }
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.gal button { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; border: 0.5px solid var(--faint); transition: transform 0.2s, box-shadow 0.2s; }
+.gal button:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--pink), 9px 9px 0 var(--green); }
+.gal button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.note { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 1rem; line-height: 1.5; }
+
+/* Cómo trabajo */
+.steps { list-style: none; counter-reset: paso; display: flex; flex-direction: column; }
+.steps li { counter-increment: paso; display: grid; grid-template-columns: 3ch minmax(0, 14rem) minmax(0, 1fr); gap: 1rem 2rem; padding: 1.25rem 0; border-top: 0.5px solid var(--border); font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; }
+.steps li:first-child { border-top: 0; padding-top: 0.25rem; }
+.steps li::before { content: counter(paso) "."; color: var(--green); }
+.steps li:nth-child(even)::before { color: var(--pink); }
+.steps strong { color: var(--white); font-weight: 500; }
+.steps span { color: var(--off); }
+.win-body { padding: 1.5rem 1.6rem 1.6rem; }
+
+/* Formulario */
+.q-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.q-side p { color: var(--off); line-height: 1.65; margin-top: 1rem; }
+.q-side .alt { margin-top: 2rem; font-family: var(--mono); font-size: 0.88rem; color: var(--muted); }
+.q-side .alt a { color: var(--green); text-underline-offset: 3px; }
+#quote-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.2rem; }
+.field { display: flex; flex-direction: column; gap: 0.45rem; }
+.field.full { grid-column: 1 / -1; }
+.field label, .field .legend { font-family: var(--mono); font-size: 0.8rem; color: var(--off); }
+.req { color: var(--pink); }
+#quote-form input[type=text], #quote-form input[type=email], #quote-form input[type=tel], #quote-form select, #quote-form textarea {
+  font: inherit; font-size: 16px; color: var(--white); background: var(--bg3); border: 1px solid var(--faint); border-radius: 10px; padding: 0.75rem 0.9rem; width: 100%; }
+#quote-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(135deg, var(--green) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+#quote-form textarea { min-height: 120px; resize: vertical; }
+#quote-form input:focus, #quote-form select:focus, #quote-form textarea:focus { outline: none; border-color: var(--green); }
+#quote-form ::placeholder { color: var(--muted); }
+fieldset { border: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.checks label { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem; border-radius: 999px; background: var(--bg3); border: 1px solid var(--faint); font-family: var(--sans); font-size: 0.9rem; color: var(--off); cursor: pointer; }
+.checks input { accent-color: var(--pink); width: 16px; height: 16px; }
+.checks label:has(input:checked) { border-color: var(--pink); color: var(--white); }
+.consent { grid-column: 1 / -1; display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.consent input { width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--green); flex-shrink: 0; }
+.consent a { color: var(--green); text-underline-offset: 3px; }
+.hp { position: absolute; left: -9999px; }
+#quote-form .key { font-family: var(--sans); justify-self: start; }
+.status { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.88rem; min-height: 1.4em; }
+.status.ok { color: var(--green); }
+.status.err { color: var(--pink); }
+
+dialog { border: 0.5px solid var(--faint); border-radius: 14px; padding: 0; max-width: min(1200px, 94vw); background: var(--bg2); color: var(--white); }
+dialog::backdrop { background: rgba(11,11,15,0.85); }
+dialog img { display: block; width: 100%; height: auto; }
+dialog .close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ink); color: var(--white); font-size: 1.4rem; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .f-row, .f-row:nth-of-type(even), .case, .q-grid { grid-template-columns: 1fr; }
+  .f-row:nth-of-type(even) .f-text { order: 0; }
+  .steps li { grid-template-columns: 3ch minmax(0, 1fr); }
+  .steps li span { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  #quote-form, .facts { grid-template-columns: 1fr; }
+  .i-shot { box-shadow: 6px 6px 0 var(--pink), 11px 11px 0 var(--green); }
+}
+@media (prefers-reduced-motion: reduce) { .gal button { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="img/garram-logotipo.svg" alt="garram.studio" height="30"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="proyectos.html" class="active">Proyectos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <button class="nav-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html">Home</a>
+  <a href="sobre-mi.html">Sobre mí</a>
+  <a href="proyectos.html" class="active">Proyectos</a>
+  <a href="contacto.html">Contacto</a>
+</div>
+
+<main>
+  <section class="i-hero">
+    <div class="wrap">
+      <span class="mono-label">/intranets</span>
+      <h1>Todo tu equipo <em>en un solo sitio</em></h1>
+      <p class="lead">Diseño y programo intranets para despachos, oficinas y centros: <strong>tareas, expedientes, agenda, chat y documentos</strong> en una herramienta hecha para tu forma de trabajar y con la imagen de tu empresa.</p>
+      <div class="i-actions">
+        <a href="#presupuesto" class="key key-pink"><kbd>⏎</kbd>Pedir presupuesto</a>
+        <a href="#caso" class="key"><kbd>↓</kbd>Ver un caso real</a>
+      </div>
+      <figure class="win i-shot">
+        <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · hoy</span></div>
+        <img src="img/intranet-hoy.webp" width="1440" height="1024" alt="Pantalla de inicio de una intranet: plazos que vencen hoy, notificaciones nuevas, señalamientos de la semana y llamadas por devolver" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="problemas" aria-labelledby="prob-title">
+    <div class="wrap">
+      <span class="mono-label">/problemas</span>
+      <h2 id="prob-title">Lo que se pierde entre correos y carpetas</h2>
+      <p class="intro">Una intranet tiene sentido cuando el día a día depende de que todo el equipo esté al tanto de lo mismo.</p>
+      <ul class="prob">
+        <li><div><strong>Los plazos están apuntados en varios sitios y alguno se escapa.</strong><span>Cada uno lleva su agenda y nadie ve la foto completa.</span></div></li>
+        <li><div><strong>Los documentos están repartidos entre el correo, carpetas compartidas y el escritorio de cada persona.</strong><span>Encontrar la última versión lleva más tiempo del que debería.</span></div></li>
+        <li><div><strong>Pagas varias herramientas que no se hablan entre sí.</strong><span>Un programa para tareas, otro para expedientes, otro para el chat.</span></div></li>
+        <li><div><strong>Para saber cómo va un asunto hay que preguntar en persona o por WhatsApp.</strong><span>Y la respuesta depende de quién esté ese día.</span></div></li>
+        <li><div><strong>Todo el mundo ve todo, aunque no debería.</strong><span>Cobros, datos de clientes o mensajes que solo deberían ver algunas personas.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="funciones" aria-labelledby="func-title">
+    <div class="wrap">
+      <span class="mono-label">/funciones</span>
+      <h2 id="func-title">Elige lo que necesitas y deja fuera lo que no</h2>
+      <p class="intro">Cada intranet se monta por secciones. Estas son las más habituales; se pueden añadir otras según tu sector.</p>
+      <ul class="tags" aria-label="Secciones disponibles">
+        <li>tareas</li><li>expedientes</li><li>clientes</li><li>agenda</li><li>notificaciones</li><li>chat</li><li>documentos</li><li>llamadas</li><li>cobros</li><li>permisos</li>
+      </ul>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Tareas</h3>
+          <p>Cada persona tiene su propia pantalla con lo que tiene que hacer hoy y esta semana, y lo que ha encargado a otros.</p>
+          <ul>
+            <li>Asignar tareas a compañeros y ver si están en curso o hechas.</li>
+            <li>Vincular cada tarea a un expediente o cliente.</li>
+            <li>Las tareas solo las ven quien las crea y las personas asignadas.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · mi trabajo</span></div><img src="img/intranet-mi-trabajo.webp" width="1440" height="1024" loading="lazy" alt="Pantalla Mi trabajo con tareas para hoy, tareas encargadas a otros y plazos de la semana"></figure>
+      </article>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Expedientes y clientes</h3>
+          <p>Todos los asuntos en una lista que se filtra por materia, responsable o plazo. Dentro de cada uno, su historial, documentos y próximos pasos.</p>
+          <ul>
+            <li>Ficha con datos del procedimiento, contrario y procurador.</li>
+            <li>Historial de actuaciones y comunicaciones con el cliente.</li>
+            <li>Numeración automática al crear un expediente nuevo.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · expedientes</span></div><img src="img/intranet-expedientes.webp" width="1440" height="1024" loading="lazy" alt="Lista de expedientes con filtros por materia, responsable, estado y próximo plazo"></figure>
+      </article>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Agenda y plazos</h3>
+          <p>Una agenda común con reuniones, vencimientos y señalamientos. Cuando entra una notificación, el plazo queda apuntado en el expediente y en el calendario.</p>
+          <ul>
+            <li>Vista de día, semana y mes.</li>
+            <li>Lo que vence hoy, en la pantalla de inicio.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · agenda</span></div><img src="img/intranet-agenda.webp" width="1440" height="1024" loading="lazy" alt="Agenda semanal con reuniones y plazos"></figure>
+      </article>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Chat del equipo</h3>
+          <p>Canales por tema y mensajes directos, dentro de la misma herramienta donde está el trabajo. Sin mezclarlo con el WhatsApp personal.</p>
+          <ul>
+            <li>Canales como #general o #plazos para avisos de todo el equipo.</li>
+            <li>Los mensajes directos solo los ven sus participantes.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · chat</span></div><img src="img/intranet-chat.webp" width="1440" height="1024" loading="lazy" alt="Chat interno con canales y mensajes directos"></figure>
+      </article>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Documentos</h3>
+          <p>Cada expediente tiene su carpeta con los documentos ordenados por tipo, fecha y quién los subió.</p>
+          <ul>
+            <li>Se puede conectar con la nube que ya usas, por ejemplo OneDrive.</li>
+            <li>Búsqueda dentro de los documentos de cada asunto.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · documentos</span></div><img src="img/intranet-documentos.webp" width="1440" height="1024" loading="lazy" alt="Documentos de un expediente con tipo, autor y fecha de subida"></figure>
+      </article>
+
+      <article class="f-row">
+        <div class="f-text">
+          <h3>Permisos y acceso seguro</h3>
+          <p>Antes de programar nada, decidimos quién ve qué. Lo común es de todos; lo personal y lo sensible, solo de quien corresponda.</p>
+          <ul>
+            <li>Perfiles distintos para dirección, equipo, administración o secretaría.</li>
+            <li>Acceso con la cuenta de correo de la empresa y verificación en dos pasos.</li>
+          </ul>
+        </div>
+        <figure class="win"><div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · acceso</span></div><img src="img/intranet-acceso.webp" width="1440" height="1024" loading="lazy" alt="Pantalla de acceso a la intranet con el correo de la empresa"></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="caso" aria-labelledby="caso-title">
+    <div class="wrap case">
+      <div>
+        <span class="mono-label">/caso-real</span>
+        <h2 id="caso-title">Intranet para un despacho de abogados</h2>
+        <p>El despacho trabajaba con un gestor de tareas, un programa de expedientes y el correo de cada persona. Diseñé y programé una intranet que reúne todo eso en una sola herramienta, con la tipografía y los colores de su web.</p>
+        <p>Primero hicimos el mapa de permisos, después las pantallas en diseño y, una vez aprobadas, el desarrollo.</p>
+        <div class="facts">
+          <div class="fact"><b>Rol</b><span>Diseño UX/UI y desarrollo</span></div>
+          <div class="fact"><b>Herramientas</b><span>React, Vite, Supabase, OneDrive</span></div>
+          <div class="fact"><b>Perfiles</b><span>4, cada uno con sus permisos</span></div>
+          <div class="fact"><b>Secciones</b><span>Hoy, tareas, expedientes, clientes, agenda, notificaciones, llamadas, chat y cobros</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="gal">
+          <button type="button" data-full="img/intranet-ficha-expediente.webp"><img src="img/intranet-ficha-expediente.webp" width="1440" height="1024" loading="lazy" alt="Ficha de expediente"></button>
+          <button type="button" data-full="img/intranet-ficha-cliente.webp"><img src="img/intranet-ficha-cliente.webp" width="1440" height="1024" loading="lazy" alt="Ficha de cliente con expedientes y comunicaciones"></button>
+          <button type="button" data-full="img/intranet-notificaciones.webp"><img src="img/intranet-notificaciones.webp" width="1440" height="1024" loading="lazy" alt="Notificaciones por tramitar"></button>
+          <button type="button" data-full="img/intranet-cobros.webp"><img src="img/intranet-cobros.webp" width="1440" height="1024" loading="lazy" alt="Cobros, visible solo para algunos perfiles"></button>
+        </div>
+        <p class="note">Capturas con datos de ejemplo. El nombre y la marca del cliente no aparecen por confidencialidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-trabajo" aria-labelledby="como-title">
+    <div class="wrap">
+      <span class="mono-label">/como-trabajo</span>
+      <h2 id="como-title">De la primera llamada a la intranet funcionando</h2>
+      <article class="win" style="margin-top:clamp(2rem,4vw,3rem)">
+        <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">como-trabajo.md</span></div>
+        <div class="win-body">
+          <ol class="steps">
+            <li><strong>Conocer cómo trabajáis</strong><span>Una llamada o reunión para ver qué herramientas usáis, qué se repite cada día y dónde se pierde el tiempo.</span></li>
+            <li><strong>Propuesta y precio cerrado</strong><span>Te envío las secciones que propongo, quién verá cada cosa y un precio cerrado, sin sorpresas por horas.</span></li>
+            <li><strong>Diseño con tu imagen</strong><span>Ves todas las pantallas antes de que empiece a programar. Cambiamos lo que haga falta en esta fase.</span></li>
+            <li><strong>Desarrollo y pruebas</strong><span>Programo la intranet, cargamos los datos que ya tenéis y la probáis con el equipo antes de usarla de verdad.</span></li>
+            <li><strong>Formación y mantenimiento</strong><span>Os enseño a usarla y, si lo contratas, me encargo del mantenimiento y de una copia de seguridad cada mes.</span></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="presupuesto" aria-labelledby="q-title">
+    <div class="wrap q-grid">
+      <div class="q-side">
+        <span class="mono-label">/presupuesto</span>
+        <h2 id="q-title">Cuéntame qué necesitas</h2>
+        <p>Rellena el formulario y te respondo con unas preguntas o con una propuesta. No hace falta que lo tengas todo claro: con saber cómo trabajáis ahora es suficiente para empezar.</p>
+        <p class="alt">¿Prefieres hablar directamente?<br><a href="mailto:mgarram02@gmail.com">mgarram02@gmail.com</a> · <a href="tel:+34620484113">620 484 113</a></p>
+      </div>
+
+      <article class="win">
+        <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">presupuesto-intranet.form</span></div>
+        <div class="win-body">
+          <form id="quote-form" novalidate>
+            <div class="field"><label for="f-nombre">Nombre <span class="req">*</span></label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-empresa">Empresa o despacho</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+            <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+            <div class="field">
+              <label for="f-sector">Tipo de negocio</label>
+              <select id="f-sector" name="sector">
+                <option value="">Elige una opción</option>
+                <option>Despacho de abogados</option>
+                <option>Asesoría o gestoría</option>
+                <option>Oficina o empresa de servicios</option>
+                <option>Clínica o centro de salud</option>
+                <option>Centro de formación</option>
+                <option>Centro de estética o fisioterapia</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-equipo">¿Cuántas personas la usarían?</label>
+              <select id="f-equipo" name="personas">
+                <option value="">Elige una opción</option>
+                <option>1 a 3</option>
+                <option>4 a 10</option>
+                <option>11 a 25</option>
+                <option>Más de 25</option>
+              </select>
+            </div>
+            <fieldset class="field full">
+              <span class="legend">¿Qué te gustaría tener?</span>
+              <div class="checks">
+                <label><input type="checkbox" name="secciones" value="Tareas">Tareas</label>
+                <label><input type="checkbox" name="secciones" value="Expedientes">Expedientes</label>
+                <label><input type="checkbox" name="secciones" value="Clientes">Clientes</label>
+                <label><input type="checkbox" name="secciones" value="Agenda y plazos">Agenda y plazos</label>
+                <label><input type="checkbox" name="secciones" value="Chat">Chat</label>
+                <label><input type="checkbox" name="secciones" value="Documentos">Documentos</label>
+                <label><input type="checkbox" name="secciones" value="Cobros">Cobros</label>
+                <label><input type="checkbox" name="secciones" value="No lo sé todavía">No lo sé todavía</label>
+              </div>
+            </fieldset>
+            <div class="field full"><label for="f-herr">¿Qué herramientas usáis ahora?</label><input id="f-herr" name="herramientas" type="text" placeholder="Excel, Asana, Google Calendar, un programa de gestión…"></div>
+            <div class="field full"><label for="f-msg">Cuéntame un poco más</label><textarea id="f-msg" name="mensaje" placeholder="Qué os gustaría mejorar, plazos, dudas…"></textarea></div>
+            <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="consent"><input type="checkbox" name="privacidad" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que se usen mis datos para responder a esta solicitud. <span class="req">*</span></span></label>
+            <button class="key key-pink" type="submit"><kbd>⏎</kbd>Enviar solicitud</button>
+            <p class="status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="img/garram-logotipo.svg" alt="garram.studio" height="34">
+      <p>Webs y contenido para redes.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-h">/web</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-h">/contacto</p>
+      <ul>
+        <li><a href="mailto:mgarram02@gmail.com">mgarram02@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/garram.studio/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/mariagarram" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-h">/legal</p>
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="cookies.html">Política de cookies</a></li>
+        <li><a href="cookies.html" data-cookies>Configurar cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 garram.studio</p>
+    <p>Diseñada y programada por María</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Captura ampliada">
+  <form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+  <img alt="">
+</dialog>
+
+<script src="nav.js"></script>
+<script src="consent.js"></script>
+<script>
+/* Formulario de presupuesto.
+   FORM_ENDPOINT: URL de un servicio de formularios (Web3Forms, Formspree, una Cloudflare Pages Function…).
+   Mientras esté vacío, el formulario abre el correo de quien escribe con la solicitud ya redactada. */
+var FORM_ENDPOINT = '';
+var CONTACT_EMAIL = 'mgarram02@gmail.com';
+
+(function () {
+  var form = document.getElementById('quote-form');
+  var status = document.getElementById('form-status');
+  function say(cls, txt) { status.className = 'status' + (cls ? ' ' + cls : ''); status.textContent = txt; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    say('', '');
+    if (form.web.value) return;
+    if (!form.nombre.value.trim() || !form.email.value.trim() || !form.email.checkValidity()) { say('err', 'Escribe tu nombre y un email válido.'); return; }
+    if (!form.privacidad.checked) { say('err', 'Falta aceptar la política de privacidad.'); return; }
+
+    var data = new FormData(form);
+    var secciones = data.getAll('secciones').join(', ');
+    var subject = 'Presupuesto intranet · ' + (data.get('empresa') || data.get('nombre'));
+
+    if (FORM_ENDPOINT) {
+      data.set('secciones', secciones);
+      data.set('subject', subject);
+      fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); say('ok', 'Recibido. Te escribo lo antes posible.'); })
+        .catch(function () { say('err', 'No se ha podido enviar. Escríbeme a ' + CONTACT_EMAIL + '.'); });
+      return;
+    }
+
+    var lines = [
+      'Nombre: ' + data.get('nombre'),
+      'Empresa: ' + (data.get('empresa') || '-'),
+      'Email: ' + data.get('email'),
+      'Teléfono: ' + (data.get('telefono') || '-'),
+      'Tipo de negocio: ' + (data.get('sector') || '-'),
+      'Personas: ' + (data.get('personas') || '-'),
+      'Secciones: ' + (secciones || '-'),
+      'Herramientas actuales: ' + (data.get('herramientas') || '-'),
+      '', data.get('mensaje') || ''
+    ];
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    say('ok', 'Se ha abierto tu correo con la solicitud. Solo falta pulsar enviar.');
+  });
+
+  var dlg = document.getElementById('lightbox');
+  var big = dlg.querySelector('img');
+  document.querySelectorAll('.gal button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      big.src = b.dataset.full; big.alt = b.querySelector('img').alt;
+      if (dlg.showModal) dlg.showModal(); else window.open(b.dataset.full, '_blank');
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
