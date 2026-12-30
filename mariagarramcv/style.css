@@ -885,3 +885,8 @@ h1, h2, .page-title, .next-project-name { font-family: var(--display); font-weig
   .pj-shot { box-shadow: 6px 6px 0 var(--pink), 11px 11px 0 var(--green); }
   .pj-embed iframe { height: 540px; }
 }
+
+/* Menú de seis apartados: por debajo de 1080 px pasa al botón */
+.nav-links { gap: clamp(0.4rem, 1.2vw, 1.5rem); }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1080px) { .nav-links { display: none; } .nav-toggle { display: flex; } }

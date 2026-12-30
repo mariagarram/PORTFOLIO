@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>garram.studio</title>
-<meta name="description" content="garram.studio es la marca de María, diseñadora y desarrolladora front-end autónoma. Diseño y programo webs, y creo y gestiono contenido para redes sociales de negocios.">
+<title>Webs e intranets para colegios profesionales y entidades públicas / garram.studio</title>
+<meta name="description" content="Diseño y programo webs institucionales e intranets a medida para colegios profesionales, entidades públicas y despachos. Trabajas directamente con María, desde Málaga.">
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" type="image/svg+xml" href="img/garram-simbolo.svg">
 <link rel="stylesheet" href="style.css">
@@ -55,7 +55,7 @@
 @keyframes parpadea { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hello-type { animation: none; } .hello-caret { animation: none; } }
 .hero-text p { color: var(--off); font-size: 1.05rem; line-height: 1.65; max-width: 48ch; }
-.hero-text .lead { color: var(--white); font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.5; font-weight: 500; }
+.hero-text .lead { color: var(--white); font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.25; max-width: 24em; text-wrap: balance; }
 
 /* Teclas: los botones son teclas de teclado que se hunden al pulsarlas */
 .key { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1.05rem 0.5rem 0.5rem; border-radius: 12px; background: var(--bg3); color: var(--white); border: 1px solid rgba(245,245,247,0.18); border-bottom-width: 5px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: transform 0.08s, border-bottom-width 0.08s, box-shadow 0.2s; cursor: pointer; }
@@ -121,30 +121,17 @@
 
 .proj-wide { grid-column: 1 / -1; }
 .proj-wide .shot { aspect-ratio: 12 / 5; }
+@media (min-width: 641px) { .proj-short .shot { aspect-ratio: 4 / 1; } }
 
 
-/* Lista y pasos, lado a lado */
+/* Servicios, lado a lado */
 .duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; }
 .win-body { padding: 1.5rem 1.6rem 1.6rem; }
-.check-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-.check-sub { color: var(--muted); margin-top: 0.35rem; }
-.check-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.1rem; }
-.check-list input { position: absolute; opacity: 0; pointer-events: none; }
-.check-list label { display: flex; gap: 0.85rem; align-items: center; padding: 0.8rem 0.95rem; border-radius: 10px; background: var(--bg3); cursor: pointer; line-height: 1.35; border: 0.5px solid transparent; }
-.check-list label:hover { border-color: var(--border-orange); }
-.box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--faint); flex-shrink: 0; display: grid; place-items: center; }
-.box svg { opacity: 0; }
-.check-list input:checked + label { border-color: rgba(61,255,143,0.45); }
-.check-list input:checked + label .box { background: var(--green); border-color: var(--green); }
-.check-list input:checked + label .box svg { opacity: 1; }
-.check-list input:focus-visible + label { outline: 3px solid var(--green); outline-offset: 2px; }
-.check-out { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.1rem; font-family: var(--mono); font-size: 0.88rem; color: var(--off); min-height: 44px; }
-.check-out b { font-size: 1.5rem; font-weight: 500; color: var(--pink); font-variant-numeric: tabular-nums; }
-.check-out .btn { font-family: var(--sans); padding: 0.65rem 1.15rem; }
+.serv-link { font-family: var(--sans); margin-top: 1.5rem; }
 
 .md { font-family: var(--mono); font-size: 0.9rem; line-height: 1.6; color: var(--off); }
-.md h3 { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--white); }
-.md h3 span { color: var(--pink); }
+.md h2, .md h3 { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--white); }
+.md h2 span, .md h3 span { color: var(--pink); }
 .md ol { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.85rem; counter-reset: paso; }
 .md li { counter-increment: paso; display: grid; grid-template-columns: 2.2ch 1fr; gap: 0.6rem; }
 .md li::before { content: counter(paso) "."; color: var(--green); }
@@ -186,9 +173,11 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo"><img src="img/garram-logotipo.svg" alt="garram.studio" height="30"></a>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="web-institucional.html">Web institucional</a></li>
+      <li><a href="intranets.html">Intranets</a></li>
       <li><a href="proyectos.html">Proyectos</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
       <li><a href="contacto.html">Contacto</a></li>
     </ul>
     <button class="nav-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
@@ -198,9 +187,11 @@
 </nav>
 
 <div class="nav-mobile" id="navMobile">
-  <a href="index.html" class="active">Home</a>
-  <a href="sobre-mi.html">Sobre mí</a>
+  <a href="index.html" class="active">Inicio</a>
+  <a href="web-institucional.html">Web institucional</a>
+  <a href="intranets.html">Intranets</a>
   <a href="proyectos.html">Proyectos</a>
+  <a href="sobre-mi.html">Sobre mí</a>
   <a href="contacto.html">Contacto</a>
 </div>
 
@@ -220,7 +211,7 @@
         <div class="win"><div class="code"><span class="k">&lt;h1&gt;</span>Hola<span class="k">&lt;/h1&gt;</span>
 <span class="k">&lt;a</span> href=<span class="s">"#contacto"</span><span class="k">&gt;</span>Hablemos<span class="k">&lt;/a&gt;</span></div></div>
       </div>
-      <div class="fl" style="left:68%; top:88%; --t:15s; --d:-5s" data-depth="10"><span class="tick"><b><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></b>Solo existes en Instagram</span></div>
+      <div class="fl" style="left:68%; top:88%; --t:15s; --d:-5s" data-depth="10"><span class="tick"><b><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></b>Accesible para todo el mundo</span></div>
       <div class="fl" style="left:91%; top:40%; width:70px; --t:11s; --d:-4s; --r1:-8deg; --r2:6deg" data-depth="28"><img src="img/garram-simbolo.svg" alt="" style="width:70px; display:block"></div>
       <div class="fl hide-sm" style="left:30%; top:4%; --t:18s; --d:-9s; --r1:-6deg; --r2:2deg" data-depth="14"><span class="aa">Aa</span></div>
       <div class="fl hide-sm" style="left:8%; top:2%; --t:14s; --d:-1s" data-depth="8"><span class="chip">como-trabajo.md</span></div>
@@ -228,15 +219,15 @@
 
     <div class="wrap">
       <div class="hero-text">
-        <h1 class="hello"><span class="hello-prompt" aria-hidden="true">&gt;</span> <span class="hello-type">Hola mundo</span><span class="hello-caret" aria-hidden="true"></span></h1>
+        <p class="hello"><span class="hello-prompt" aria-hidden="true">&gt;</span> <span class="hello-type">Hola mundo</span><span class="hello-caret" aria-hidden="true"></span></p>
         <p class="word" aria-hidden="true">ga<span class="r1">r</span><span class="r2">r</span>am</p>
-        <p class="lead">Es lo primero que escribe cualquiera que aprende a programar. Y es justo lo que le falta decir a muchos negocios: que existen, y dónde encontrarlos.</p>
-        <p>Soy María. Diseño y programo webs a medida, y creo y gestiono el contenido de las redes sociales de tu negocio. Trabajo sola, así que lo hablas todo conmigo.</p>
+        <h1 class="lead">Webs e intranets a medida para colegios profesionales, entidades públicas y despachos.</h1>
+        <p>Soy María. Diseño y programo la web que ve la gente y la herramienta que usa el equipo por dentro. Trabajo sola, así que lo hablas todo conmigo.</p>
         <div class="hero-actions">
-          <a href="#proyectos" class="key key-pink" data-key="p"><kbd>P</kbd>Ver proyectos</a>
+          <a href="intranets.html" class="key key-pink" data-key="i"><kbd>I</kbd>Ver la intranet</a>
           <a href="#contacto" class="key" data-key="c"><kbd>C</kbd>Escribirme</a>
         </div>
-        <p class="key-hint">o pulsa P o C en tu teclado</p>
+        <p class="key-hint">o pulsa I o C en tu teclado</p>
       </div>
       <figure class="win me">
         <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">maria.jpg</span></div>
@@ -252,25 +243,27 @@
       </div>
       <div class="duo duo-even">
         <article class="win">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">web.html</span></div>
+          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">web-institucional.html</span></div>
           <div class="win-body md">
-            <h3><span>#</span> Webs</h3>
+            <h3><span>#</span> Web institucional</h3>
             <ol>
-              <li><span><strong>Diseño a medida.</strong> Que se vea como tu negocio, no como una plantilla.</span></li>
-              <li><span><strong>Programada por mí.</strong> Rápida, adaptada al móvil y lista para Google.</span></li>
-              <li><span><strong>Publicada.</strong> Te la dejo en marcha y te explico cómo actualizarla.</span></li>
+              <li><span><strong>Clara.</strong> Trámites, noticias y documentos donde la gente los busca.</span></li>
+              <li><span><strong>Accesible.</strong> Se diseña y se revisa para que pueda usarla todo el mundo.</span></li>
+              <li><span><strong>Vuestra.</strong> Os enseño a actualizarla sin depender de mí.</span></li>
             </ol>
+            <a href="web-institucional.html" class="key serv-link"><kbd>↗</kbd>Ver webs</a>
           </div>
         </article>
         <article class="win">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">redes.md</span></div>
+          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet.tsx</span></div>
           <div class="win-body md">
-            <h3><span>#</span> Contenido para redes</h3>
+            <h3><span>#</span> Intranet a medida</h3>
             <ol>
-              <li><span><strong>Lo creo.</strong> Fotos, vídeos, diseños y textos para tus publicaciones.</span></li>
-              <li><span><strong>Lo planifico.</strong> Un calendario para que tu cuenta no se quede parada.</span></li>
-              <li><span><strong>Lo gestiono.</strong> Publico por ti y te cuento qué funciona.</span></li>
+              <li><span><strong>Todo junto.</strong> Expedientes, documentos, agenda y tareas en un solo sitio.</span></li>
+              <li><span><strong>Con permisos.</strong> Cada persona ve lo que le corresponde.</span></li>
+              <li><span><strong>Por módulos.</strong> Se empieza por lo necesario y se amplía después.</span></li>
             </ol>
+            <a href="intranets.html" class="key serv-link"><kbd>↗</kbd>Ver intranets</a>
           </div>
         </article>
       </div>
@@ -287,63 +280,38 @@
         <a href="intranets.html" class="win proj proj-wide">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">intranet · despacho de abogados</span></div>
           <span class="shot"><img src="img/intranet-cover.webp" alt="Pantallas de la intranet de un despacho de abogados: expedientes, agenda y chat" style="object-position:50% 50%"></span>
-          <span class="cap"><span><strong>Intranet para un despacho</strong><small>Intranet a medida · Diseño y desarrollo</small></span><span class="go" aria-hidden="true">↗</span></span>
-        </a>
-        <a href="vassist.html" class="win proj proj-wide">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">vassist · bot de viajes</span></div>
-          <span class="shot"><img src="img/cover-vassist.webp" alt="VASSIST, asistente de viajes por chat" loading="lazy"></span>
-          <span class="cap"><span><strong>VASSIST</strong><small>Asistente de viajes con IA · Proyecto propio</small></span><span class="go" aria-hidden="true">↗</span></span>
-        </a>
-        <a href="titi.html" class="win proj">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">titi-web.vercel.app</span></div>
-          <span class="shot"><img src="img/titi-cover.jpg" alt="Tienda online de Tití Studio" style="object-position:30% 50%"></span>
-          <span class="cap"><span><strong>Tití Studio</strong><small>Ecommerce · Diseño y front-end</small></span><span class="go" aria-hidden="true">↗</span></span>
+          <span class="cap"><span><strong>Intranet para un despacho</strong><small>Cliente · Diseño y desarrollo</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
         <a href="casamarisa.html" class="win proj">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">casamarisa-new.vercel.app</span></div>
           <span class="shot"><img src="img/cover-casamarisa.webp" alt="Home rediseñada del Hotel Casa Marisa"></span>
           <span class="cap"><span><strong>Hotel Casa Marisa</strong><small>Rediseño de la home · Concepto</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
-        <a href="autonorm.html" class="win proj">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">autonorm · prototipo</span></div>
-          <span class="shot"><img src="img/cover-autonorm.webp" alt="AutoNorm, prototipo web"></span>
-          <span class="cap"><span><strong>AutoNorm</strong><small>Proyecto propio · En desarrollo</small></span><span class="go" aria-hidden="true">↗</span></span>
+        <a href="titi.html" class="win proj">
+          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">titi-web.vercel.app</span></div>
+          <span class="shot"><img src="img/titi-cover.jpg" alt="Tienda online de Tití Studio" style="object-position:30% 50%"></span>
+          <span class="cap"><span><strong>Tití Studio</strong><small>Tienda online · Marca ficticia</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
-        <a href="logos.html" class="win proj">
+        <a href="logos.html" class="win proj proj-wide proj-short">
           <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">escuela-deportiva-logo.png</span></div>
           <span class="shot"><img src="img/cover-logos.webp" alt="Logotipo de la escuela deportiva"></span>
-          <span class="cap"><span><strong>Escuela deportiva</strong><small>Rebranding</small></span><span class="go" aria-hidden="true">↗</span></span>
+          <span class="cap"><span><strong>C.D. Gamarra</strong><small>Identidad visual · Cliente</small></span><span class="go" aria-hidden="true">↗</span></span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-label="Antes de empezar">
-    <div class="wrap duo">
-      <article class="win">
-        <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">necesitas-web.app</span></div>
-        <div class="win-body">
-          <h2 class="check-title">¿Tu negocio necesita web?</h2>
-          <p class="check-sub">Marca lo que te pasa. Con dos o más, ya te compensa.</p>
-          <ul class="check-list">
-            <li><input type="checkbox" id="s1"><label for="s1"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Te preguntan siempre lo mismo por WhatsApp.</label></li>
-            <li><input type="checkbox" id="s2"><label for="s2"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Solo existes en Instagram.</label></li>
-            <li><input type="checkbox" id="s3"><label for="s3"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Te buscan en Google y sale otro.</label></li>
-            <li><input type="checkbox" id="s4"><label for="s4"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Mandas el catálogo o la carta en PDF.</label></li>
-            <li><input type="checkbox" id="s5"><label for="s5"><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>No pueden reservar ni comprar fuera de tu horario.</label></li>
-          </ul>
-          <div class="check-out" aria-live="polite"><b id="checkCount">0/5</b><span id="checkMsg">Marca las que te pasen.</span><a href="#contacto" class="key key-pink" id="checkCta" hidden><kbd>⏎</kbd>Hablemos</a></div>
-        </div>
-      </article>
+  <section class="sec" aria-label="Cómo trabajo">
+    <div class="wrap">
       <article class="win">
         <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="fname">como-trabajo.md</span></div>
         <div class="win-body md">
-          <h3><span>#</span> Cómo trabajo</h3>
+          <h2><span>#</span> Cómo trabajo</h2>
           <ol>
-            <li><span><strong>Hablamos.</strong> Me cuentas tu negocio y qué necesitas.</span></li>
-            <li><span><strong>Propuesta.</strong> Te paso por escrito qué incluye y el precio.</span></li>
+            <li><span><strong>Hablamos.</strong> Me contáis cómo trabajáis y qué necesitáis.</span></li>
+            <li><span><strong>Propuesta.</strong> Os paso por escrito qué incluye, el plazo y el precio.</span></li>
             <li><span><strong>Diseño.</strong> Lo revisamos juntos antes de programar.</span></li>
-            <li><span><strong>Publicación.</strong> La programo y la ponemos en marcha.</span></li>
+            <li><span><strong>Publicación.</strong> La programo, la probáis y la ponemos en marcha.</span></li>
           </ol>
         </div>
       </article>
@@ -366,14 +334,16 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="img/garram-logotipo.svg" alt="garram.studio" height="34">
-      <p>Webs y contenido para redes.</p>
+      <p>Webs que transmiten. Herramientas que organizan.</p>
     </div>
     <div class="footer-col">
       <p class="footer-h">/web</p>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="web-institucional.html">Web institucional</a></li>
+        <li><a href="intranets.html">Intranets</a></li>
         <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </div>
@@ -404,25 +374,7 @@
 <script src="nav.js"></script>
 <script src="consent.js"></script>
 <script>
-/* Lista "¿Tu negocio necesita web?" */
-(function () {
-  var boxes = document.querySelectorAll('.check-list input');
-  var count = document.getElementById('checkCount');
-  var msg = document.getElementById('checkMsg');
-  var cta = document.getElementById('checkCta');
-  var textos = ['Marca las que te pasen.', 'Una ya es un aviso.', 'Con dos, ya te compensa.', 'Te está costando no tenerla.', 'Cuanto antes, mejor.', 'Las cinco. Hablemos.'];
-  function actualiza() {
-    var n = 0;
-    boxes.forEach(function (b) { if (b.checked) n++; });
-    count.textContent = n + '/5';
-    msg.textContent = textos[n];
-    cta.hidden = n < 2;
-  }
-  boxes.forEach(function (b) { b.addEventListener('change', actualiza); });
-  actualiza();
-})();
-
-/* Atajos: P lleva a proyectos y C a contacto */
+/* Atajos: I lleva a la intranet y C a contacto */
 (function () {
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
