@@ -1,9 +1,9 @@
 /* Formularios de presupuesto (intranets y web institucional).
-   FORM_ENDPOINT: URL de un servicio de formularios (Web3Forms, Formspree, una Cloudflare Pages Function…).
-   Mientras esté vacío, se abre el correo de quien escribe con la solicitud ya redactada y, por si no
-   tiene programa de correo, se muestra el texto para copiarlo.
-   Al conectar un servicio, añádelo también a la lista de proveedores de privacidad.html. */
-var FORM_ENDPOINT = '';
+   Se envían con Web3Forms, que los reenvía al correo de María. La clave es pública por diseño: solo
+   sirve para mandar mensajes a ese correo. Si el envío falla, se muestra la solicitud para copiarla.
+   Si cambias de servicio, actualiza también privacidad.html. */
+var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+var ACCESS_KEY = 'e4b9f057-8c95-4ef4-a5b3-532f3707f344';
 var CONTACT_EMAIL = 'mgarram02@gmail.com';
 
 (function () {
@@ -17,9 +17,10 @@ var CONTACT_EMAIL = 'mgarram02@gmail.com';
   var box = document.createElement('div');
   box.className = 'fallback';
   box.hidden = true;
-  box.innerHTML = '<p>¿No se ha abierto? Copia la solicitud y envíala a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>, o llámame al <a href="tel:+34620484113">620 484 113</a>.</p>' +
+  box.innerHTML = '<p>Para no perder lo que has escrito, copia la solicitud y envíala a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>, o llámame al <a href="tel:+34620484113">620 484 113</a>.</p>' +
     '<textarea readonly rows="8" aria-label="Texto de la solicitud"></textarea><button type="button" class="key"><kbd>⧉</kbd>Copiar solicitud</button>';
   form.appendChild(box);
+  var boton = form.querySelector('button[type=submit]');
   var copia = box.querySelector('textarea');
   box.querySelector('button').addEventListener('click', function () {
     copia.select();
@@ -40,21 +41,22 @@ var CONTACT_EMAIL = 'mgarram02@gmail.com';
     data.set('secciones', data.getAll('secciones').join(', '));
     var subject = asunto + ' · ' + (data.get('empresa') || data.get('nombre'));
 
-    if (FORM_ENDPOINT) {
-      data.set('subject', subject);
-      fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); say('ok', 'Recibido. Te escribo lo antes posible.'); })
-        .catch(function () { say('err', 'No se ha podido enviar. Escríbeme a ' + CONTACT_EMAIL + '.'); });
-      return;
-    }
-
     var lines = ETIQUETAS.filter(function (c) { return data.has(c[0]); })
       .map(function (c) { return c[1] + ': ' + (data.get(c[0]) || '-'); });
     lines.push('', data.get('mensaje') || '');
     var texto = lines.join('\n');
-    copia.value = 'Asunto: ' + subject + '\n\n' + texto;
-    box.hidden = false;
-    say('ok', 'Se abre tu correo con la solicitud. Falta que pulses enviar allí.');
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(texto);
+    var envio = { access_key: ACCESS_KEY, subject: subject, from_name: 'Web garram.studio', name: data.get('nombre'), email: data.get('email'), message: texto };
+
+    boton.disabled = true;
+    say('', 'Enviando…');
+    fetch(FORM_ENDPOINT, { method: 'POST', body: JSON.stringify(envio), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message); }); })
+      .then(function () { form.reset(); say('ok', 'Recibido. Te escribo lo antes posible.'); })
+      .catch(function () {
+        copia.value = 'Asunto: ' + subject + '\n\n' + texto;
+        box.hidden = false;
+        say('err', 'No se ha podido enviar.');
+      })
+      .then(function () { boton.disabled = false; });
   });
 })();
